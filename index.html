@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    background: #F7F5FC;
+    color: #30245C;
+}
+.navbar {
+    width: 100%;
+    padding: 12px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #30245C;
+    position: relative;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #F7F5FC;
+}
+.logo span {
+    background: #DDD6F0;
+    color: #30245C;
+    padding: 8px 9px;
+    border-radius: 10px;
+}
+.logo strong {
+    color: #F7F5FC;
+}
+#menu-toggle {
+    display: none;
+}
+.menu-icon {
+    display: none;
+    font-size: 25px;
+    color: #F7F5FC;
+    cursor: pointer;
+}
+.menu-icon .fa-xmark {
+    display: none;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: #F7F5FC;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.nav-links a:hover {
+    color: #9585C5;
+}
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.login-btn {
+    text-decoration: none;
+    color: #F7F5FC;
+    font-size: 14px;
+}
+.get-started {
+    text-decoration: none;
+    background: #9585C5;
+    color: #30245C;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.get-started:hover {
+    background: #DDD6F0;
+    transform: translateY(-3px);
+}
+.hero {
+    background: #F7F5FC;
+    padding: 35px 5% 40px;
+    text-align: center;
+}
+.hero-content {
+    max-width: 1000px;
+    margin: auto;
+}
+.hero-badge {
+    display: inline-block;
+    color: #51418A;
+    background: #DDD6F0;
+    border: 1px solid #9585C5;
+    padding: 9px 12px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+.hero-badge i {
+    margin-right: 5px;
+}
+.hero h1 {
+    color: #30245C;
+    font-size: 60px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+.hero h1 span {
+    display: block;
+    color: #51418A;
+}
+.hero-description {
+    color: #51418A;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 35px;
+}
+.search-box {
+    width: 85%;
+    max-width: 950px;
+    margin: auto;
+    background: #FFFFFF;
+    border: 1px solid #9585C5;
+    border-radius: 10px;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.search-field {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px;
+}
+.search-field i {
+    color: #51418A;
+    font-size: 17px;
+}
+.search-field input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #30245C;
+    font-size: 14px;
+}
+.search-field input::placeholder {
+    color: #51418A;
+}
+.search-btn {
+    background: #30245C;
+    color: #FFFFFF;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.search-btn:hover {
+    background: #51418A;
+}
+.popular-searches {
+    width: 85%;
+    max-width: 950px;
+    margin: 12px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 12px;
+}
+.popular-searches strong {
+    color: #30245C;
+    font-size: 12px;
+    margin-right: 5px;
+}
+.popular-searches a {
+    color: #51418A;
+    text-decoration: none;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    transition: 0.3s;
+}
+.popular-searches a:hover {
+    background: #30245C;
+    color: #FFFFFF;
+}
+.statistics {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+    margin-top: 30px;
+}
+.stat-item h2 {
+    color: #30245C;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+.stat-item p {
+    color: #51418A;
+    font-size: 13px;
+}
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+.section-subtitle {
+    color: #51418A;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+.section-heading h2 {
+    color: #30245C;
+    font-size: 32px;
+}
+.view-all {
+    text-decoration: none;
+    color: #51418A;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.view-all:hover {
+    color: #9585C5;
+    transform: translateX(5px);
+}
+
+.categories-section {
+    padding: 65px 8%;
+    background: #F7F5FC;
+}
+
+.category-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.category-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid #E5E0F0;
+    border-radius: 14px;
+    padding: 25px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: 0.35s ease;
+}
+.category-card::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: #9585C5;
+    transition: 0.35s ease;
+}
+.category-card:hover::before {
+    width: 100%;
+}
+.category-card:hover {
+    transform: translateY(-8px);
+    border-color: #9585C5;
+}
+.category-icon {
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    background: #DDD6F0;
+    color: #30245C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+    transition: 0.35s ease;
+}
+.category-card:hover .category-icon {
+    background: #30245C;
+    color: #FFFFFF;
+    transform: scale(1.08);
+}
+.category-info {
+    flex: 1;
+}
+.category-info h3 {
+    color: #30245C;
+    font-size: 14px;
+    margin-bottom: 7px;
+    transition: 0.3s;
+}
+.category-info p {
+    color: #9585C5;
+    font-size: 11px;
+}
+.category-arrow {
+    color: #9585C5;
+    font-size: 16px;
+    transition: 0.35s ease;
+}
+.category-card:hover .category-arrow {
+    color: #30245C;
+    transform: translateX(6px);
+}
+.category-card:hover .category-info h3 {
+    color: #51418A;
+}
+.featured-section {
+    padding: 65px 8%;
+    background: #FFFFFF;
+}
+.job-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+.job-card {
+    position: relative;
+    background: #F7F5FC;
+    border: 1px solid #E5E0F0;
+    border-left: 4px solid #9585C5;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.35s ease;
+}
+.job-card:hover {
+    transform: translateY(-7px);
+    background: #FFFFFF;
+    border-color: #9585C5;
+    border-left-color: #30245C;
+}
+.job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+.company-logo {
+    width: 48px;
+    height: 48px;
+    background: #DDD6F0;
+    color: #30245C;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    font-size: 19px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.job-card:hover .company-logo {
+    background: #30245C;
+    color: #FFFFFF;
+    transform: scale(1.08);
+}
+.save-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    color: #51418A;
+    background: #DDD6F0;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 16px;
+}
+.save-icon:hover,
+.save-icon.saved {
+    background: #30245C;
+    color: #FFFFFF;
+    transform: scale(1.12);
+}
+.company-name {
+    color: #9585C5;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+.job-card h3 {
+    color: #30245C;
+    font-size: 20px;
+    margin-bottom: 12px;
+    transition: 0.3s;
+}
+.job-card:hover h3 {
+    color: #51418A;
+}
+.job-location {
+    color: #51418A;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+.job-location i {
+    color: #9585C5;
+    margin-right: 5px;
+}
+.job-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+.job-tags span {
+    background: #DDD6F0;
+    color: #30245C;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.job-card:hover .job-tags span {
+    background: #F0ECF8;
+    color: #51418A;
+}
+.job-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #DDD6F0;
+}
+.job-bottom h4 {
+    color: #30245C;
+    font-size: 14px;
+}
+.view-job {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #30245C;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+.view-job:hover {
+    background: #9585C5;
+    color: #30245C;
+    transform: translateX(4px);
+}
+.view-job i {
+    transition: 0.3s;
+}
+.view-job:hover i {
+    transform: translateX(4px);
+}
+@media (max-width: 768px) {
+    .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 5%;
+        position: relative;
+    }
+    .logo {
+        font-size: 16px;
+        gap: 7px;
+    }
+    .logo span {
+        padding: 6px 8px;
+        border-radius: 8px;
+    }
+    #menu-toggle {
+        display: none;
+    }
+    .menu-icon {
+        display: block;
+        font-size: 22px;
+        color: #FFFFFF;
+        cursor: pointer;
+    }
+    .menu-icon .fa-xmark {
+        display: none;
+    }
+    #menu-toggle:checked ~ .menu-icon .fa-bars {
+        display: none;
+    }
+    #menu-toggle:checked ~ .menu-icon .fa-xmark {
+        display: inline;
+    }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        background: #FFFFFF;
+        padding: 25px 20px;
+        gap: 22px;
+        border-top: 1px solid #DDD6F0;
+    }
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+    .nav-links a {
+        color: #30245C;
+        font-size: 14px;
+    }
+    .nav-links a:hover {
+        color: #9585C5;
+    }
+    .nav-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+    }
+    .login-btn {
+        background: #9585C5;
+        color: #FFFFFF !important;
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-size: 13px;
+    }
+    .get-started {
+        background: #30245C;
+        color: #FFFFFF !important;
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-size: 13px;
+    }
+    .get-started:hover {
+        background: #51418A;
+        color: #FFFFFF;
+    }
+    .hero {
+        padding: 35px 5% 40px;
+    }
+    .hero h1 {
+        font-size: 33px;
+    }
+    .hero-description {
+        font-size: 14px;
+    }
+    .search-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-field {
+        width: 100%;
+        border-bottom: 1px solid #9585C5;
+    }
+    .search-btn {
+        width: 100%;
+    }
+    .popular-searches {
+        justify-content: center;
+    }
+    .statistics {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+    .stat-item h2 {
+        font-size: 21px;
+    }
+    .categories-section,
+    .featured-section {
+        padding: 45px 5%;
+    }
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    .category-card {
+        padding: 18px 12px;
+        gap: 10px;
+    }
+    .category-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 18px;
+    }
+    .category-info h3 {
+        font-size: 12px;
+    }
+    .category-info p {
+        font-size: 10px;
+    }
+    .job-container {
+        grid-template-columns: 1fr;
+    }
+    .job-card {
+        padding: 20px;
+    }
+}
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+    .statistics {
+        gap: 20px;
+    }
+    .stat-item {
+        text-align: center;
+    }
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .section-heading h2 {
+        font-size: 26px;
+    }
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+    .job-bottom {
+        flex-wrap: wrap;
+    }
+    .job-bottom h4 {
+        font-size: 13px;
+    }
+    .job-card {
+        padding: 20px 16px;
+    }
+}
+</style>
+<body>
+<header class="navbar">
+    <div class="logo">
+        <span>C</span>
+        <div>Career<strong>Connect</strong></div>
+    </div>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">
+        <i class="fa-solid fa-bars"></i>
+        <i class="fa-solid fa-xmark"></i>
+    </label>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="jobs.html">Find Jobs</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="notifications.html">Notifications</a>
+        <div class="nav-buttons">
+            <a href="loginin.html" class="login-btn">
+                Login
+            </a>
+            <a href="registration.html" class="get-started">
+                Get Started
+            </a>
+        </div>
+    </nav>
+</header>
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-badge">
+            <i class="fa-solid fa-star"></i>
+            India's growing career platform
+        </p>
+        <h1>
+            Find work that
+            <span>moves you forward.</span>
+        </h1>
+        <p class="hero-description">
+            Discover opportunities from ambitious companies
+            and build the career you actually want.
+        </p>
+        <form class="search-box" action="#" method="get">
+            <div class="search-field">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="keyword" placeholder="Job title, skills or company">
+            </div>
+            <div class="search-field location-field">
+                <i class="fa-solid fa-location-dot"></i>
+                <input type="text" name="location" placeholder="City or location">
+            </div>
+            <button type="submit" class="search-btn">
+                Search Jobs
+            </button>
+        </form>
+        <div class="popular-searches">
+            <strong>Popular:</strong>
+            <a href="#">React Developer</a>
+            <a href="#">Data Analyst</a>
+            <a href="#">UI/UX Designer</a>
+            <a href="#">Internships</a>
+        </div>
+        <div class="statistics">
+            <div class="stat-item">
+                <h2>12+</h2>
+                <p>Active Jobs</p>
+            </div>
+            <div class="stat-item">
+                <h2>5+</h2>
+                <p>Hiring Companies</p>
+            </div>
+            <div class="stat-item">
+                <h2>33+</h2>
+                <p>Open Positions</p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="categories-section">
+    <div class="section-heading">
+        <div>
+            <p class="section-subtitle">EXPLORE OPPORTUNITIES</p>
+            <h2>Find your next career path</h2>
+        </div>
+        <a href="#" class="view-all">
+            View all jobs →
+        </a>
+    </div>
+    <div class="category-container">
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <div class="category-info">
+                <h3>Technology</h3>
+                <p>10 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-chart-column"></i>
+            </div>
+            <div class="category-info">
+                <h3>Data & Analytics</h3>
+                <p>3 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-palette"></i>
+            </div>
+            <div class="category-info">
+                <h3>Design</h3>
+                <p>6 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <div class="category-info">
+                <h3>Marketing</h3>
+                <p>0 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div class="category-info">
+                <h3>Finance</h3>
+                <p>0 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div class="category-info">
+                <h3>Healthcare</h3>
+                <p>0 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-gears"></i>
+            </div>
+            <div class="category-info">
+                <h3>Engineering</h3>
+                <p>3 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+        <a href="#" class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="category-info">
+                <h3>Education</h3>
+                <p>0 Jobs</p>
+            </div>
+            <span class="category-arrow">
+                <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+    </div>
+</section>
+<section class="featured-section">
+    <div class="section-heading">
+        <div>
+            <p class="section-subtitle">LATEST OPPORTUNITIES</p>
+            <h2>Featured jobs</h2>
+        </div>
+        <a href="#" class="view-all">
+            Explore all jobs →
+        </a>
+    </div>
+    <div class="job-container">
+        <div class="job-card">
+            <div class="job-top">
+                <div class="company-logo">T</div>
+                <button type="button" class="save-icon" aria-label="Save job">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+            <p class="company-name">TechNova Solutions</p>
+            <h3>AI & ML Developer</h3>
+            <p class="job-location">
+                <i class="fa-solid fa-location-dot"></i>
+                HSR Layout, Bangalore · Fresher
+            </p>
+            <div class="job-tags">
+                <span>Part-time</span>
+                <span>Python</span>
+                <span>Machine Learning</span>
+                <span>Deep Learning</span>
+            </div>
+            <div class="job-bottom">
+                <h4>₹1,00,000 - ₹1,20,000</h4>
+                <a href="#" class="view-job">
+                    View Job
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="job-card">
+            <div class="job-top">
+                <div class="company-logo">T</div>
+                <button type="button" class="save-icon" aria-label="Save job">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+            <p class="company-name">TechNova Solutions</p>
+            <h3>Backend Developer</h3>
+            <p class="job-location">
+                <i class="fa-solid fa-location-dot"></i>
+                HSR Layout, Bangalore · 0-3 years
+            </p>
+            <div class="job-tags">
+                <span>Full-time</span>
+                <span>Node.js</span>
+                <span>Express.js</span>
+                <span>REST APIs</span>
+            </div>
+            <div class="job-bottom">
+                <h4>₹7,00,000 - ₹7,50,000</h4>
+                <a href="#" class="view-job">
+                    View Job
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="job-card">
+            <div class="job-top">
+                <div class="company-logo">G</div>
+                <button type="button" class="save-icon" aria-label="Save job">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+            <p class="company-name">Google India</p>
+            <h3>Cloud Engineer</h3>
+            <p class="job-location">
+                <i class="fa-solid fa-location-dot"></i>
+                Bangalore · Experienced
+            </p>
+            <div class="job-tags">
+                <span>Full-time</span>
+                <span>Cloud</span>
+                <span>AWS</span>
+                <span>DevOps</span>
+            </div>
+            <div class="job-bottom">
+                <h4>Competitive Salary</h4>
+                <a href="#" class="view-job">
+                    View Job
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="job-card">
+            <div class="job-top">
+                <div class="company-logo">G</div>
+                <button type="button" class="save-icon" aria-label="Save job">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+            <p class="company-name">Google India</p>
+            <h3>Backend Engineer</h3>
+            <p class="job-location">
+                <i class="fa-solid fa-location-dot"></i>
+                Bangalore · Experienced
+            </p>
+            <div class="job-tags">
+                <span>Full-time</span>
+                <span>Python</span>
+                <span>Java</span>
+                <span>Backend</span>
+            </div>
+            <div class="job-bottom">
+                <h4>Competitive Salary</h4>
+                <a href="#" class="view-job">
+                    View Job
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

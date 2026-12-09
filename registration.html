@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #F7F5FC;
+            color: #30245C;
+        }
+        .navbar {
+            width: 100%;
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #30245C;
+            position: relative;
+            z-index: 100;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #FFFFFF;
+        }
+        .logo span {
+            background: #DDD6F0;
+            color: #30245C;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+        .logo strong {
+            color: #DDD6F0;
+        }
+        #menu-toggle {
+            display: none;
+        }
+        .menu-icon {
+            display: none;
+            font-size: 25px;
+            color: #F7F5FC;
+            cursor: pointer;
+        }
+        .menu-icon .fa-xmark {
+            display: none;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #9585C5;
+        }
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .login-btn {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-size: 14px;
+        }
+        .login-btn:hover {
+            color: #DDD6F0;
+        }
+        .get-started {
+            text-decoration: none;
+            background: #9585C5;
+            color: #30245C;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .get-started:hover {
+            background: #DDD6F0;
+            transform: translateY(-3px);
+        }
+        .main-container {
+            min-height: calc(100vh - 75px);
+            padding: 50px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 60px;
+        }
+        .left-content {
+            flex: 1;
+            max-width: 570px;
+        }
+        .welcome {
+            color: #51418A;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        .left-content h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            color: #30245C;
+        }
+        .left-content h1 span {
+            color: #51418A;
+        }
+        .description {
+            color: #51418A;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+        .features {
+            list-style: none;
+        }
+        .features li {
+            margin-bottom: 22px;
+            color: #30245C;
+            font-size: 14px;
+        }
+        .features li i {
+            color: #51418A;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .register-card {
+            width: 410px;
+            flex-shrink: 0;
+            background: #FFFFFF;
+            padding: 30px;
+            border-radius: 14px;
+        }
+        .register-card h2 {
+            font-size: 25px;
+            margin-bottom: 7px;
+            color: #30245C;
+        }
+        .subtitle {
+            color: #51418A;
+            font-size: 12px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 19px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+            color: #30245C;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #9585C5;
+            background: #F7F5FC;
+            border-radius: 6px;
+            outline: none;
+            font-size: 13px;
+            color: #30245C;
+        }
+        .form-group input:focus {
+            border-color: #51418A;
+        }
+        .form-group input::placeholder {
+            color: #9585C5;
+        }
+        .account-types {
+            display: flex;
+            gap: 12px;
+        }
+        .account-option {
+            flex: 1;
+            position: relative;
+        }
+        .account-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .account-option label {
+            min-height: 65px;
+            border: 1px solid #9585C5;
+            border-radius: 8px;
+            padding: 12px 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin: 0;
+        }
+        .account-icon {
+            font-size: 19px;
+            color: #51418A;
+        }
+        .account-info h4 {
+            font-size: 12px;
+            color: #30245C;
+            margin-bottom: 4px;
+        }
+        .account-info p {
+            font-size: 9px;
+            color: #51418A;
+            font-weight: normal;
+        }
+        .account-option input:checked + label {
+            border: 1.5px solid #51418A;
+            background: #DDD6F0;
+        }
+        .account-option label:hover {
+            border-color: #51418A;
+            background: #F7F5FC;
+        }
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #30245C;
+            border: none;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: 0.3s;
+        }
+        .register-btn:hover {
+            background: #51418A;
+            transform: translateY(-2px);
+        }
+        .login-text {
+            text-align: center;
+            font-size: 12px;
+            color: #51418A;
+            margin-top: 20px;
+        }
+        .login-text a {
+            color: #30245C;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .login-text a:hover {
+            color: #9585C5;
+        }
+        .terms {
+            text-align: center;
+            font-size: 10px;
+            color: #51418A;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+        @media (max-width: 768px) {
+            .navbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 8px 5%;
+                position: relative;
+            }
+            .logo {
+                font-size: 16px;
+                gap: 7px;
+            }
+            .logo span {
+                padding: 6px 8px;
+                border-radius: 8px;
+            }
+            #menu-toggle {
+                display: none;
+            }
+            .menu-icon {
+                display: block;
+                font-size: 22px;
+                color: #FFFFFF;
+                cursor: pointer;
+            }
+            .menu-icon .fa-xmark {
+                display: none;
+            }
+            #menu-toggle:checked ~ .menu-icon .fa-bars {
+                display: none;
+            }
+            #menu-toggle:checked ~ .menu-icon .fa-xmark {
+                display: inline;
+            }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                background: #FFFFFF;
+                padding: 25px 20px;
+                gap: 22px;
+                border-top: 1px solid #DDD6F0;
+            }
+            #menu-toggle:checked ~ .nav-links {
+                display: flex;
+            }
+            .nav-links a {
+                color: #30245C;
+                font-size: 14px;
+            }
+            .nav-links a:hover {
+                color: #9585C5;
+            }
+            .nav-buttons {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+            }
+            .login-btn {
+                background: #9585C5;
+                color: #FFFFFF !important;
+                padding: 10px 25px;
+                border-radius: 25px;
+                font-size: 13px;
+            }
+            .get-started {
+                background: #30245C;
+                color: #FFFFFF !important;
+                padding: 10px 25px;
+                border-radius: 25px;
+                font-size: 13px;
+            }
+            .get-started:hover {
+                background: #51418A;
+                color: #FFFFFF;
+            }
+            .main-container {
+                flex-direction: column;
+                padding: 40px 5%;
+                gap: 35px;
+            }
+            .left-content {
+                max-width: 100%;
+            }
+            .left-content h1 {
+                font-size: 35px;
+            }
+            .description {
+                font-size: 14px;
+            }
+            .register-card {
+                width: 100%;
+                max-width: 420px;
+                padding: 25px;
+            }
+        }
+        @media (max-width: 480px) {
+            .main-container {
+                padding: 30px 5%;
+            }
+            .left-content h1 {
+                font-size: 32px;
+            }
+            .register-card {
+                padding: 22px 18px;
+            }
+            .account-types {
+                gap: 8px;
+            }
+            .account-option label {
+                padding: 10px 7px;
+                gap: 6px;
+            }
+            .account-info h4 {
+                font-size: 11px;
+            }
+            .account-info p {
+                font-size: 8px;
+            }
+        }
+        @media (max-width: 360px) {
+            .logo {
+                font-size: 17px;
+            }
+            .left-content h1 {
+                font-size: 27px;
+            }
+            .register-card {
+                padding: 18px;
+            }
+            .account-types {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="navbar">
+        <div class="logo">
+            <span>C</span>
+            <div>
+                Career<strong>Connect</strong>
+            </div>
+        </div>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">
+            <i class="fa-solid fa-bars"></i>
+            <i class="fa-solid fa-xmark"></i>
+        </label>
+        <nav class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="jobs.html">Find Jobs</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="notifications.html">Notifications</a>
+            <div class="nav-buttons">
+                <a href="loginin.html" class="login-btn">
+                    Login
+                </a>
+                <a href="registration.html" class="get-started">
+                    Get Started
+                </a>
+            </div>
+        </nav>
+    </section>
+    <section class="main-container">
+        <section class="left-content">
+            <p class="welcome">
+                JOIN CAREERCONNECT
+            </p>
+            <h1>
+                Build a career<br>
+                <span>worth pursuing.</span>
+            </h1>
+            <p class="description">
+                Create your profile and connect with companies
+                looking for people with your skills, experience,
+                and ambition.
+            </p>
+            <ul class="features">
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Build your professional profile
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Apply to relevant opportunities
+                </li>
+                <li>
+                    <i class="fa-solid fa-check"></i>
+                    Connect with companies and recruiters
+                </li>
+            </ul>
+        </section>
+        <section class="register-card">
+            <h2>Create account</h2>
+            <p class="subtitle">
+                It only takes a few minutes to get started.
+            </p>
+            <form id="registerForm" action="#" method="post">
+                <div class="form-group">
+                    <label for="fullname">
+                        Full name
+                    </label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">
+                        Email address
+                    </label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Account type</label>
+                    <div class="account-types">
+                        <div class="account-option">
+                            <input type="radio" id="jobseeker" name="account_type" value="jobseeker" required>
+                            <label for="jobseeker">
+                                <span class="account-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <div class="account-info">
+                                    <h4>Job Seeker</h4>
+                                    <p>Find your next opportunity</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="account-option">
+                            <input type="radio" id="company" name="account_type" value="company">
+                            <label for="company">
+                                <span class="account-icon">
+                                    <i class="fa-solid fa-building"></i>
+                                </span>
+                                <div class="account-info">
+                                    <h4>Company</h4>
+                                    <p>Hire talented professionals</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Minimum 8 characters" minlength="8" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">
+                        Confirm password
+                    </label>
+                    <input type="password" id="confirm-password" name="confirm_password" placeholder="Re-enter your password" required>
+                </div>
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+            </form>
+            <p class="login-text">
+                Already have an account?
+                <a href="loginin.html">
+                    Sign In
+                </a>
+            </p>
+            <p class="terms">
+                By creating an account, you agree to our
+                Terms and Privacy Policy.
+            </p>
+        </section>
+    </section>
+</body>
+</html>
+
